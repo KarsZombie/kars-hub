@@ -1,0 +1,71 @@
+-- features.lua
+-- Responsabilidade: loaders e ações das 3 features
+-- Depende de: Hub, Config
+
+local URLS = {
+    Stamina   = "https://gist.githubusercontent.com/KarsZombie/5094ff9fffec3cbcad0e162c7c3949f3/raw/62f565316f28657a20582f8868c3caf1d1b758a3/InfStamina.lua",
+    Dribble   = "https://gist.githubusercontent.com/KarsZombie/ad1692e5783d4f6dfe9e27dda9f34479/raw/52eb2da9f9c1f170a6b9e60a84ec0adcf8370367/Drible.lua",
+    CornerAim = "https://gist.githubusercontent.com/KarsZombie/5d4afacc3fd564c45817a44cc0f530f2/raw/42556da58fe9a1995dbd070ee0f4dc9920c6a12f/CornerAim.lua",
+}
+
+local function fetchSource(url, label)
+    local src = game:HttpGet(url)
+    if not src or #src < 10 then error(label .. ": Gist vazio ou bloqueado") end
+    local chunk = loadstring(src)
+    if not chunk then error(label .. ": loadstring falhou") end
+    return chunk
+end
+
+local function loadStaminaInf()
+    if _G.Hub.Running.StaminaInf then return _G.Hub.Running.StaminaInf end
+    local mod = fetchSource(URLS.Stamina, "InfStamina")()
+    if type(mod) ~= "table" then error("InfStamina: módulo não retornou tabela") end
+    _G.Hub.Running.StaminaInf = mod
+    return mod
+end
+
+local function loadDribble()
+    if _G.Hub.Running.Dribble then return _G.Hub.Running.Dribble end
+    local prev = getgenv and getgenv().DEF_AUTOSTART
+    if getgenv then getgenv().DEF_AUTOSTART = false end
+    local mod = fetchSource(URLS.Dribble, "Drible")()
+    if getgenv then getgenv().DEF_AUTOSTART = prev end
+    if type(mod) ~= "table" then error("Drible: módulo não retornou tabela") end
+    _G.Hub.Running.Dribble = mod
+    return mod
+end
+
+local function enableCornerAim()
+    if _G.Hub.Running.CornerAim then return end
+    local chunk = fetchSource(URLS.CornerAim, "CornerAim")
+    chunk()
+    _G.Hub.Running.CornerAim = true
+end
+
+local function disableCornerAim()
+    if not _G.Hub.Running.CornerAim then return end
+    local g = (getgenv and getgenv()) or _G
+    if type(g.__CornerAimCleanup) == "function" then
+        pcall(g.__CornerAimCleanup)
+        g.__CornerAimCleanup = nil
+    end
+    _G.Hub.Running.CornerAim = nil
+end
+
+_G.FeatureActions = {
+    infStamina = function(state)
+        local mod = loadStaminaInf()
+        if state then mod.Start() else mod.Stop() end
+    end,
+    autoDrible = function(state)
+        local mod = loadDribble()
+        if state then
+            if mod.Enable then mod.Enable() end
+        else
+            if mod.Disable then mod.Disable() end
+        end
+    end,
+    cornerAim = function(state)
+        if state then enableCornerAim() else disableCornerAim() end
+    end,
+}
