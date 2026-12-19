@@ -5,7 +5,7 @@
 --  Para adicionar/remover arquivo, edita a lista FILES abaixo
 -- ============================================================
 
-local BASE = "https://raw.githubusercontent.com/SEU_USER/kars-hub/main/"
+local BASE = "https://raw.githubusercontent.com/KarsZombie/kars-hub/main/"
 
 -- ============================================================
 --  LISTA DE ARQUIVOS (ordem de carregamento)
