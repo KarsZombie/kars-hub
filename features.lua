@@ -57,14 +57,15 @@ _G.FeatureActions = {
         local mod = loadStaminaInf()
         if state then mod.Start() else mod.Stop() end
     end,
-    autoDrible = function(state)
-        local mod = loadDribble()
-        if state then
-            if mod.Enable then mod.Enable() end
-        else
-            if mod.Disable then mod.Disable() end
-        end
-    end,
+autoDrible = function(state)
+    local mod = loadDribble()
+    local api = mod.API or mod
+    if state then
+        if api.Enable then api.Enable() end
+    else
+        if api.Disable then api.Disable() end
+    end
+end,
     cornerAim = function(state)
         if state then enableCornerAim() else disableCornerAim() end
     end,
