@@ -21,6 +21,7 @@ local FILES = {
     "features.lua",    -- Feature loaders and actions
     "status.lua",      -- Status tab
     "main.lua",        -- Tabs creation, config apply
+    "watcher.lua",     -- Reconcile toggle state with module state
 }
 
 local function fetch(path)

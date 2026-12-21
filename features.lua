@@ -17,39 +17,39 @@ local function fetchSource(url, label)
 end
 
 local function loadStaminaInf()
-    if _G.Hub.Running.StaminaInf then return _G.Hub.Running.StaminaInf end
+    if _G.Hub.Running.infStamina then return _G.Hub.Running.infStamina end
     local mod = fetchSource(URLS.Stamina, "InfStamina")()
     if type(mod) ~= "table" then error("InfStamina: módulo não retornou tabela") end
-    _G.Hub.Running.StaminaInf = mod
+    _G.Hub.Running.infStamina = mod
     return mod
 end
 
 local function loadDribble()
-    if _G.Hub.Running.Dribble then return _G.Hub.Running.Dribble end
+    if _G.Hub.Running.autoDrible then return _G.Hub.Running.autoDrible end
     local prev = getgenv and getgenv().DEF_AUTOSTART
     if getgenv then getgenv().DEF_AUTOSTART = false end
     local mod = fetchSource(URLS.Dribble, "Drible")()
     if getgenv then getgenv().DEF_AUTOSTART = prev end
     if type(mod) ~= "table" then error("Drible: módulo não retornou tabela") end
-    _G.Hub.Running.Dribble = mod
+    _G.Hub.Running.autoDrible = mod
     return mod
 end
 
 local function enableCornerAim()
-    if _G.Hub.Running.CornerAim then return end
+    if _G.Hub.Running.cornerAim then return end
     local chunk = fetchSource(URLS.CornerAim, "CornerAim")
     chunk()
-    _G.Hub.Running.CornerAim = true
+    _G.Hub.Running.cornerAim = true
 end
 
 local function disableCornerAim()
-    if not _G.Hub.Running.CornerAim then return end
+    if not _G.Hub.Running.cornerAim then return end
     local g = (getgenv and getgenv()) or _G
     if type(g.__CornerAimCleanup) == "function" then
         pcall(g.__CornerAimCleanup)
         g.__CornerAimCleanup = nil
     end
-    _G.Hub.Running.CornerAim = nil
+    _G.Hub.Running.cornerAim = nil
 end
 
 _G.FeatureActions = {
@@ -57,15 +57,15 @@ _G.FeatureActions = {
         local mod = loadStaminaInf()
         if state then mod.Start() else mod.Stop() end
     end,
-autoDrible = function(state)
-    local mod = loadDribble()
-    local api = mod.API or mod
-    if state then
-        if api.Enable then api.Enable() end
-    else
-        if api.Disable then api.Disable() end
-    end
-end,
+    autoDrible = function(state)
+        local mod = loadDribble()
+        local api = mod.API or mod
+        if state then
+            if api.Enable then api.Enable() end
+        else
+            if api.Disable then api.Disable() end
+        end
+    end,
     cornerAim = function(state)
         if state then enableCornerAim() else disableCornerAim() end
     end,
