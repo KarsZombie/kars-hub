@@ -4,7 +4,7 @@
 
 local URLS = {
     Stamina   = "https://gist.githubusercontent.com/KarsZombie/5094ff9fffec3cbcad0e162c7c3949f3/raw/62f565316f28657a20582f8868c3caf1d1b758a3/InfStamina.lua",
-    Dribble   = "https://gist.githubusercontent.com/KarsZombie/ad1692e5783d4f6dfe9e27dda9f34479/raw/52eb2da9f9c1f170a6b9e60a84ec0adcf8370367/Drible.lua",
+    Dribble   = "https://gist.githubusercontent.com/KarsZombie/4db944d68f87829357160b75a6368617/raw/de399a959b28d1d978a10b90fda4e5d399d9b107/TesteAutoDible.lua",
     CornerAim = "https://gist.githubusercontent.com/KarsZombie/5d4afacc3fd564c45817a44cc0f530f2/raw/42556da58fe9a1995dbd070ee0f4dc9920c6a12f/CornerAim.lua",
 }
 
